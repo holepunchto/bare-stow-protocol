@@ -21,6 +21,8 @@ interface ProtocolEvents extends DuplexEvents {
   terminate: []
   /** Emitted when the worker signals exit, carrying its exit `code`. */
   exit: [code: number]
+  /** Emitted when the worker signals that its bundle was started again in place and is ready. */
+  reload: []
 }
 
 /**

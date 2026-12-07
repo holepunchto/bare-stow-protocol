@@ -35,7 +35,10 @@ Control frames signal lifecycle events:
 | Worker -> Host | `ready`     | -                    |
 | Worker -> Host | `exit`      | `{ code }`           |
 | Worker -> Host | `error`     | `{ message, stack }` |
+| Worker -> Host | `reload`    | -                    |
 | Host -> Worker | `terminate` | -                    |
+
+A worker sends `reload` once its bundle has been started again in place and is ready, such as after a change during development, but not for its first start.
 
 An incoming `error` frame destroys the local `ipc` with the carried error, surfacing it as a normal stream `error` event. An `exit` frame emits `exit` with the carried `code`, and other control frames emit a regular event named after the type with the decoded payload.
 
